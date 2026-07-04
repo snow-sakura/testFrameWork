@@ -1,0 +1,53 @@
+{
+  // Strict TypeScript baseline. Copy into tsconfig.json or extend it:
+  //   { "extends": "./tsconfig.strict.json", "include": ["src"] }
+  // Adopt incrementally: turn on `strict` first, then layer the extra
+  // safety flags below one at a time, fixing fallout between each.
+  "compilerOptions": {
+    /* Type Checking - the strict family */
+    "strict": true,                          // enables the 8 flags below in one switch
+    // "noImplicitAny": true,                // no untyped implicit `any`
+    // "strictNullChecks": true,             // null/undefined are distinct types
+    // "strictFunctionTypes": true,          // contravariant param checks
+    // "strictBindCallApply": true,          // typed bind/call/apply
+    // "strictPropertyInitialization": true, // class fields must be initialized
+    // "noImplicitThis": true,               // no untyped `this`
+    // "alwaysStrict": true,                 // emit "use strict"
+    // "useUnknownInCatchVariables": true,   // catch (e) is `unknown`, not `any`
+
+    /* Extra safety - adopt one at a time after `strict` is clean */
+    "noUncheckedIndexedAccess": true,        // arr[i] / obj[k] is T | undefined
+    "exactOptionalPropertyTypes": true,      // { x?: T } cannot be set to undefined
+    "noImplicitReturns": true,               // every code path returns
+    "noFallthroughCasesInSwitch": true,      // no accidental switch fallthrough
+    "noImplicitOverride": true,              // override members need `override`
+    "noPropertyAccessFromIndexSignature": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+
+    /* Module resolution */
+    "module": "ESNext",
+    "moduleResolution": "Bundler",           // or "NodeNext" for Node ESM
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true,                    // skip type-checking .d.ts in deps
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+
+    /* Emit */
+    "noEmit": true,                          // type-check only; bundler emits
+    "declaration": true,
+    "sourceMap": true,
+
+    /* Path aliases - mirror in your bundler/runtime resolver */
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"]
+    }
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsx"],
+  "exclude": ["node_modules", "dist", "build"]
+}

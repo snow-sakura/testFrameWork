@@ -1,0 +1,27 @@
+---
+title: C4 Level 3 - Component Diagram
+---
+%% C4 Component diagram: zooms into ONE container (e.g. the API app) and
+%% shows its major internal components and their dependencies.
+%% Derive components from real folders/modules: controllers, services,
+%% repositories, gateways. One concern per diagram - don't draw every class.
+C4Component
+    title Components of the API Application
+
+    Container_Boundary(api, "API Application") {
+        Component(ctrl, "HTTP Controllers", "Express routers", "Validate input, map to use cases")
+        Component(svc, "Domain Services", "TypeScript", "Business rules and orchestration")
+        Component(repo, "Repositories", "Prisma", "Persistence abstraction over the DB")
+        Component(gw, "External Gateways", "HTTP clients", "Wrap third-party APIs")
+        Component(auth, "Auth Component", "JWT", "Token verification and RBAC")
+    }
+
+    ContainerDb(db, "Database", "PostgreSQL", "Primary data store")
+    System_Ext(ext, "Payment Provider", "Stripe")
+
+    Rel(ctrl, auth, "Verifies requests with")
+    Rel(ctrl, svc, "Invokes")
+    Rel(svc, repo, "Reads/writes via")
+    Rel(svc, gw, "Calls")
+    Rel(repo, db, "SQL", "TCP")
+    Rel(gw, ext, "HTTPS/JSON")

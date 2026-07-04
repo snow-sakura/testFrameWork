@@ -1,0 +1,14 @@
+# ========== testFrameWork 框架依赖 ==========
+pytest>=7.0.0
+pytest-html>=3.0.0
+pytest-metadata>=2.0.0
+selenium>=4.0.0
+requests>=2.25.0
+PyYAML>=5.4.0
+openpyxl>=3.0.0
+PyQt5>=5.15.0
+pyautogui>=0.9.0
+Pillow>=8.0.0
+pymysql>=1.0.0
+paramiko>=2.7.0
+pyperclip>=1.8.0

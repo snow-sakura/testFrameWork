@@ -1,0 +1,90 @@
+{
+  "mcpServers": {
+    "context7": {
+      "description": "实时库文档查询，防止 AI 瞎编 API",
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp@latest"]
+    },
+    "sequential-thinking": {
+      "description": "复杂架构决策的结构化思考工具",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-sequential-thinking"]
+    },
+    "github": {
+      "description": "GitHub PR、Issues、代码搜索（需要 GITHUB_TOKEN 环境变量）",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_TOKEN}"
+      }
+    },
+    "playwright": {
+      "description": "浏览器自动化 E2E 测试（Microsoft 官方）",
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp"]
+    },
+    "mk-qa-master": {
+      "description": "全能测试运行器（pytest/Jest/Cypress/Maestro）",
+      "command": "uvx",
+      "args": ["mk-qa-master"]
+    },
+    "filesystem": {
+      "description": "安全的文件系统读写操作",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "/Users/snow-sakura/sakura"]
+    },
+    "brave-search": {
+      "description": "实时 Web 搜索（需免费 Brave API Key）",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-brave-search"],
+      "env": {
+        "BRAVE_API_KEY": "${BRAVE_API_KEY}"
+      }
+    },
+    "postgres": {
+      "description": "PostgreSQL 数据库查询（只读模式）",
+      "command": "npx",
+      "args": ["-y", "@hovecapital/read-only-postgres-mcp-server"]
+    },
+    "supabase": {
+      "description": "Supabase 数据库、函数、存储操作（需 OAuth 认证）",
+      "type": "http",
+      "url": "https://mcp.supabase.com/mcp"
+    },
+    "api-testing": {
+      "description": "API 测试工作台 — HTTP 请求、压力测试、OpenAPI 导入（42个工具）",
+      "command": "npx",
+      "args": ["-y", "@cocaxcode/api-testing-mcp@latest"]
+    },
+    "chrome-devtools": {
+      "description": "实时浏览器调试 — DOM、网络、Console、截屏",
+      "command": "npx",
+      "args": ["-y", "chrome-devtools-mcp@latest"]
+    },
+    "sentry": {
+      "description": "生产环境错误追踪、性能监控",
+      "command": "npx",
+      "args": ["-y", "@sentry/mcp-server@latest"],
+      "env": {
+        "SENTRY_ACCESS_TOKEN": "${SENTRY_ACCESS_TOKEN}"
+      }
+    },
+    "grafana": {
+      "description": "Grafana 监控大盘查询、数据源查询",
+      "command": "npx",
+      "args": ["-y", "@leval/mcp-grafana"],
+      "env": {
+        "GRAFANA_URL": "${GRAFANA_URL}",
+        "GRAFANA_SERVICE_ACCOUNT_TOKEN": "${GRAFANA_TOKEN}"
+      }
+    },
+    "testframe-bridge": {
+      "description": "testFrameWork AI 对话式测试引擎 — 在对话中完成 API/Web 测试",
+      "command": "python",
+      "args": ["-m", "backend.mcp.server"],
+      "env": {
+        "ANTHROPIC_API_KEY": "${ANTHROPIC_API_KEY}"
+      }
+    }
+  }
+}

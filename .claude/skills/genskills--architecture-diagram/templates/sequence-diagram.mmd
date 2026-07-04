@@ -1,0 +1,26 @@
+%% Sequence diagram: one request lifecycle through the stack.
+%% Best for API debugging, integration design, and onboarding.
+%% Derive participants from real middleware/handler/service/repo layers.
+%% Show the happy path AND at least one error/alt branch.
+sequenceDiagram
+    autonumber
+    actor Client
+    participant GW as API Gateway
+    participant Auth as Auth Middleware
+    participant Svc as Service Layer
+    participant DB as Database
+    participant Q as Queue / Worker
+
+    Client->>GW: POST /resource (JWT)
+    GW->>Auth: validate token
+    alt token invalid
+        Auth-->>Client: 401 Unauthorized
+    else token valid
+        Auth->>Svc: handle(request)
+        Svc->>DB: BEGIN; INSERT row
+        DB-->>Svc: row id
+        Svc->>Q: publish "resource.created"
+        Svc-->>Client: 201 Created
+        Note over Q: async, after response returns
+        Q->>Q: send notification email
+    end

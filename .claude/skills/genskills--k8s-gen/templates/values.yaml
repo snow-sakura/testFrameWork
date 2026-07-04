@@ -1,0 +1,101 @@
+# Helm values.yaml - production-leaning defaults; override per env with values-<env>.yaml
+replicaCount: 2
+
+image:
+  registry: <registry>
+  repository: <app-name>
+  tag: ""                 # defaults to .Chart.AppVersion; set explicitly in prod
+  pullPolicy: IfNotPresent
+
+imagePullSecrets: []
+
+nameOverride: ""
+fullnameOverride: ""
+
+serviceAccount:
+  create: true
+  automountServiceAccountToken: false
+  annotations: {}         # e.g. IRSA / Workload Identity binding
+
+podAnnotations: {}
+
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 10001
+  runAsGroup: 10001
+  fsGroup: 10001
+  seccompProfile:
+    type: RuntimeDefault
+
+securityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop:
+      - ALL
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: http
+
+ingress:
+  enabled: true
+  className: nginx
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+  hosts:
+    - host: <domain>
+      paths:
+        - path: /
+          pathType: Prefix
+  tls:
+    - secretName: <app-name>-tls
+      hosts:
+        - <domain>
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    memory: 512Mi          # intentionally no cpu limit (avoids CFS throttling)
+
+# Probe paths - align with the application's health endpoints
+probes:
+  liveness:
+    path: /healthz
+    periodSeconds: 30
+  readiness:
+    path: /readyz
+    periodSeconds: 10
+  startup:
+    path: /healthz
+    failureThreshold: 30
+    periodSeconds: 5
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 70
+  targetMemoryUtilizationPercentage: 80
+
+podDisruptionBudget:
+  enabled: true
+  minAvailable: 1
+
+networkPolicy:
+  enabled: true
+
+# Non-sensitive config -> ConfigMap; sensitive -> Secret (prefer external-secrets)
+config:
+  LOG_LEVEL: info
+  ENVIRONMENT: production
+
+nodeSelector: {}
+tolerations: []
+topologySpreadConstraints:
+  - maxSkew: 1
+    topologyKey: kubernetes.io/hostname
+    whenUnsatisfiable: ScheduleAnyway

@@ -1,0 +1,41 @@
+[客户端自动化配置]
+duration = 0.2
+interval = 0.25
+minsearchtime = 5
+confidence = 0.97
+grayscale = True
+
+[WEB自动化配置]
+browser = Chrome
+
+[日志打印配置]
+format = %(asctime)s - %(name)s - %(levelname)s - %(message)s
+level = INFO
+stream_handler_level = DEBUG
+file_handler_level = DEBUG
+
+[邮件发送配置]
+host = smtp.qq.com
+port = 465
+send_email = your_email@qq.com
+receive_email = ['receiver1@qq.com', 'receiver2@qq.com']
+pwd = your_email_password
+sender = 测试中心 - 工具人
+subject = %s测试报告
+
+[数据库配置]
+dbtype = mysql
+host = 127.0.0.1
+port = 3306
+user = username
+password = password
+database = test
+charset = utf8
+
+[项目运行设置]
+auto_type = HTTP
+report_type = HTML
+data_driver_type = YamlDriver
+test_project_name = p03_http_gjxt
+test_url = https://127.0.0.1
+send_email = NO

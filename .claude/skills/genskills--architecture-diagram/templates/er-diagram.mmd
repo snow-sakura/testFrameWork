@@ -1,0 +1,51 @@
+%% Entity Relationship diagram derived from ORM models / migrations.
+%% Sources: Prisma schema, Drizzle, TypeORM entities, Django models,
+%% SQLAlchemy, Mongoose, or raw SQL migrations.
+%% Cardinality crow's-foot: ||--o{ = one-to-many, }o--o{ = many-to-many,
+%% ||--|| = one-to-one. Mark PK / FK / UK on key columns.
+erDiagram
+    USER ||--o{ ORDER : places
+    USER ||--o| PROFILE : has
+    ORDER ||--|{ ORDER_ITEM : contains
+    PRODUCT ||--o{ ORDER_ITEM : "ordered in"
+    ORDER }o--|| ADDRESS : "ships to"
+
+    USER {
+        uuid id PK
+        string email UK "not null"
+        string password_hash "not null"
+        timestamp created_at
+        timestamp deleted_at "soft delete"
+    }
+    ORDER {
+        uuid id PK
+        uuid user_id FK
+        int total_cents "integer money"
+        string status "enum: pending|paid|shipped"
+        timestamp created_at
+    }
+    ORDER_ITEM {
+        uuid id PK
+        uuid order_id FK
+        uuid product_id FK
+        int quantity
+        int unit_price_cents
+    }
+    PRODUCT {
+        uuid id PK
+        string sku UK
+        string name
+        int price_cents
+    }
+    ADDRESS {
+        uuid id PK
+        uuid user_id FK
+        string line1
+        string city
+        string country
+    }
+    PROFILE {
+        uuid id PK
+        uuid user_id FK,UK
+        string display_name
+    }

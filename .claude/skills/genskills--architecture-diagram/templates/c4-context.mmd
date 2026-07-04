@@ -1,0 +1,26 @@
+---
+title: C4 Level 1 - System Context
+---
+%% C4 Context diagram: shows the system in scope, its users, and the
+%% external systems it depends on. Audience: everyone (non-technical OK).
+%% Replace the placeholder names/relationships with values derived from
+%% the real codebase (entry points, env vars, SDK clients, webhooks).
+C4Context
+    title System Context for <System Name>
+
+    Person(customer, "Customer", "An end user of the product")
+    Person(admin, "Admin / Operator", "Internal staff managing the system")
+
+    System(app, "<System Name>", "Core application that delivers the product")
+
+    System_Ext(payment, "Payment Provider", "Stripe / PayPal - processes charges")
+    System_Ext(email, "Email Provider", "SendGrid / SES - transactional email")
+    System_Ext(identity, "Identity Provider", "Auth0 / Okta - SSO and OAuth")
+
+    Rel(customer, app, "Uses", "HTTPS")
+    Rel(admin, app, "Administers", "HTTPS")
+    Rel(app, payment, "Charges cards via", "HTTPS/JSON")
+    Rel(app, email, "Sends mail via", "HTTPS/JSON")
+    Rel(app, identity, "Authenticates via", "OIDC")
+
+    UpdateLayoutConfig($c4ShapeInRow="3", $c4BoundaryInRow="1")

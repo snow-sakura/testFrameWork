@@ -1,0 +1,64 @@
+# Reusable workflow (workflow_call). Centralize CI logic once, call it from many
+# repos/workflows. Inputs are typed; secrets are passed explicitly or inherited.
+#
+# Caller usage:
+#   jobs:
+#     ci:
+#       uses: my-org/.github/.github/workflows/reusable-workflow.yml@v1
+#       with:
+#         node-version: 20
+#         run-build: true
+#       secrets:
+#         deploy-token: ${{ secrets.DEPLOY_TOKEN }}
+#       # or: secrets: inherit
+name: Reusable Node CI
+
+on:
+  workflow_call:
+    inputs:
+      node-version:
+        description: Node.js version to use
+        type: string
+        required: false
+        default: '20'
+      run-build:
+        description: Whether to run the build step
+        type: boolean
+        required: false
+        default: false
+      runs-on:
+        description: Runner label
+        type: string
+        required: false
+        default: ubuntu-latest
+    secrets:
+      deploy-token:
+        description: Optional deploy token
+        required: false
+    outputs:
+      build-sha:
+        description: Commit SHA that was built
+        value: ${{ jobs.build.outputs.sha }}
+
+permissions: {}
+
+jobs:
+  build:
+    runs-on: ${{ inputs.runs-on }}
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    outputs:
+      sha: ${{ steps.meta.outputs.sha }}
+    steps:
+      - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11 # v4.1.1
+      - uses: actions/setup-node@60edb5dd545a775178f52524783378180af0d1f8 # v4.0.2
+        with:
+          node-version: ${{ inputs.node-version }}
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - if: ${{ inputs.run-build }}
+        run: npm run build
+      - id: meta
+        run: echo "sha=${GITHUB_SHA}" >> "$GITHUB_OUTPUT"

@@ -1,0 +1,307 @@
+{
+  "packageVersion": "1.5.0",
+  "installedAt": "2026-06-21T09:50:51.456Z",
+  "skills": {
+    "genskills--accessibility-audit": {
+      "version": "1.5.0",
+      "category": "code-quality",
+      "checksum": "5bd8b846a064804f",
+      "installedAt": "2026-06-21T09:50:51.365Z",
+      "source": "genskills"
+    },
+    "genskills--code-review": {
+      "version": "1.5.0",
+      "category": "code-quality",
+      "checksum": "0c2df62cb0239c59",
+      "installedAt": "2026-06-21T09:50:51.366Z",
+      "source": "genskills"
+    },
+    "genskills--codemod": {
+      "version": "1.5.0",
+      "category": "code-quality",
+      "checksum": "9c1f8b27a368f705",
+      "installedAt": "2026-06-21T09:50:51.368Z",
+      "source": "genskills"
+    },
+    "genskills--dead-code": {
+      "version": "1.5.0",
+      "category": "code-quality",
+      "checksum": "f27818b9a37d5016",
+      "installedAt": "2026-06-21T09:50:51.369Z",
+      "source": "genskills"
+    },
+    "genskills--dependency-audit": {
+      "version": "1.5.0",
+      "category": "code-quality",
+      "checksum": "d3225e1c41806484",
+      "installedAt": "2026-06-21T09:50:51.370Z",
+      "source": "genskills"
+    },
+    "genskills--error-boundary": {
+      "version": "1.5.0",
+      "category": "code-quality",
+      "checksum": "c19b076697ad32ce",
+      "installedAt": "2026-06-21T09:50:51.372Z",
+      "source": "genskills"
+    },
+    "genskills--lint-fix": {
+      "version": "1.5.0",
+      "category": "code-quality",
+      "checksum": "67f1236cbefa8e92",
+      "installedAt": "2026-06-21T09:50:51.373Z",
+      "source": "genskills"
+    },
+    "genskills--refactor": {
+      "version": "1.5.0",
+      "category": "code-quality",
+      "checksum": "04bf9ba8b2ac83fe",
+      "installedAt": "2026-06-21T09:50:51.375Z",
+      "source": "genskills"
+    },
+    "genskills--security-audit": {
+      "version": "1.5.0",
+      "category": "code-quality",
+      "checksum": "b699828507bc4930",
+      "installedAt": "2026-06-21T09:50:51.377Z",
+      "source": "genskills"
+    },
+    "genskills--test-generator": {
+      "version": "1.5.0",
+      "category": "code-quality",
+      "checksum": "5c3cb63ec7614cd7",
+      "installedAt": "2026-06-21T09:50:51.378Z",
+      "source": "genskills"
+    },
+    "genskills--type-check": {
+      "version": "1.5.0",
+      "category": "code-quality",
+      "checksum": "ca86abb2f3e37487",
+      "installedAt": "2026-06-21T09:50:51.379Z",
+      "source": "genskills"
+    },
+    "genskills--api-client-gen": {
+      "version": "1.5.0",
+      "category": "development",
+      "checksum": "c46f504f758499fd",
+      "installedAt": "2026-06-21T09:50:51.387Z",
+      "source": "genskills"
+    },
+    "genskills--config-gen": {
+      "version": "1.5.0",
+      "category": "development",
+      "checksum": "2b31855c072afbd4",
+      "installedAt": "2026-06-21T09:50:51.393Z",
+      "source": "genskills"
+    },
+    "genskills--db-migrate": {
+      "version": "1.5.0",
+      "category": "development",
+      "checksum": "ad73bdde4b7c8327",
+      "installedAt": "2026-06-21T09:50:51.399Z",
+      "source": "genskills"
+    },
+    "genskills--debug": {
+      "version": "1.5.0",
+      "category": "development",
+      "checksum": "7a745bc49b55c03e",
+      "installedAt": "2026-06-21T09:50:51.400Z",
+      "source": "genskills"
+    },
+    "genskills--docker-gen": {
+      "version": "1.5.0",
+      "category": "development",
+      "checksum": "1bb2f374282f6f35",
+      "installedAt": "2026-06-21T09:50:51.403Z",
+      "source": "genskills"
+    },
+    "genskills--env-setup": {
+      "version": "1.5.0",
+      "category": "development",
+      "checksum": "88a4ee5957050e9e",
+      "installedAt": "2026-06-21T09:50:51.404Z",
+      "source": "genskills"
+    },
+    "genskills--i18n": {
+      "version": "1.5.0",
+      "category": "development",
+      "checksum": "5166dbd76ae5b316",
+      "installedAt": "2026-06-21T09:50:51.406Z",
+      "source": "genskills"
+    },
+    "genskills--migrate": {
+      "version": "1.5.0",
+      "category": "development",
+      "checksum": "1dd63fba7c91152c",
+      "installedAt": "2026-06-21T09:50:51.413Z",
+      "source": "genskills"
+    },
+    "genskills--mock-data": {
+      "version": "1.5.0",
+      "category": "development",
+      "checksum": "bca5d5a590833e73",
+      "installedAt": "2026-06-21T09:50:51.416Z",
+      "source": "genskills"
+    },
+    "genskills--perf-optimize": {
+      "version": "1.5.0",
+      "category": "development",
+      "checksum": "c34b97be633ed279",
+      "installedAt": "2026-06-21T09:50:51.420Z",
+      "source": "genskills"
+    },
+    "genskills--project-starter": {
+      "version": "1.5.0",
+      "category": "development",
+      "checksum": "2db24c537494dabc",
+      "installedAt": "2026-06-21T09:50:51.428Z",
+      "source": "genskills"
+    },
+    "genskills--scaffold": {
+      "version": "1.5.0",
+      "category": "development",
+      "checksum": "ae61439eed141160",
+      "installedAt": "2026-06-21T09:50:51.429Z",
+      "source": "genskills"
+    },
+    "genskills--github-actions": {
+      "version": "1.5.0",
+      "category": "devops",
+      "checksum": "6b911fbf6e707942",
+      "installedAt": "2026-06-21T09:50:51.431Z",
+      "source": "genskills"
+    },
+    "genskills--infra-gen": {
+      "version": "1.5.0",
+      "category": "devops",
+      "checksum": "fd86f0e0a03e80cc",
+      "installedAt": "2026-06-21T09:50:51.432Z",
+      "source": "genskills"
+    },
+    "genskills--k8s-gen": {
+      "version": "1.5.0",
+      "category": "devops",
+      "checksum": "c9fa085b47e50783",
+      "installedAt": "2026-06-21T09:50:51.434Z",
+      "source": "genskills"
+    },
+    "genskills--api-docs": {
+      "version": "1.5.0",
+      "category": "documentation",
+      "checksum": "28c6f84374f194c0",
+      "installedAt": "2026-06-21T09:50:51.435Z",
+      "source": "genskills"
+    },
+    "genskills--architecture-diagram": {
+      "version": "1.5.0",
+      "category": "documentation",
+      "checksum": "0291ae4a8cd2b5e9",
+      "installedAt": "2026-06-21T09:50:51.436Z",
+      "source": "genskills"
+    },
+    "genskills--doc-gen": {
+      "version": "1.5.0",
+      "category": "documentation",
+      "checksum": "37cbadcf9e9f69c6",
+      "installedAt": "2026-06-21T09:50:51.438Z",
+      "source": "genskills"
+    },
+    "genskills--readme-gen": {
+      "version": "1.5.0",
+      "category": "documentation",
+      "checksum": "d7afe2cf0848f484",
+      "installedAt": "2026-06-21T09:50:51.439Z",
+      "source": "genskills"
+    },
+    "genskills--storybook": {
+      "version": "1.5.0",
+      "category": "documentation",
+      "checksum": "f23aa23b23e5157f",
+      "installedAt": "2026-06-21T09:50:51.441Z",
+      "source": "genskills"
+    },
+    "genskills--changelog-gen": {
+      "version": "1.5.0",
+      "category": "project-management",
+      "checksum": "a186333dad69db41",
+      "installedAt": "2026-06-21T09:50:51.442Z",
+      "source": "genskills"
+    },
+    "genskills--release-notes": {
+      "version": "1.5.0",
+      "category": "project-management",
+      "checksum": "39ddc6dfbbd08380",
+      "installedAt": "2026-06-21T09:50:51.443Z",
+      "source": "genskills"
+    },
+    "genskills--task-tracker": {
+      "version": "1.5.0",
+      "category": "project-management",
+      "checksum": "1168c7a4896157d7",
+      "installedAt": "2026-06-21T09:50:51.445Z",
+      "source": "genskills"
+    },
+    "genskills--branch-manager": {
+      "version": "1.5.0",
+      "category": "workflow",
+      "checksum": "4c40bd4ea35da9c3",
+      "installedAt": "2026-06-21T09:50:51.446Z",
+      "source": "genskills"
+    },
+    "genskills--ci-fix": {
+      "version": "1.5.0",
+      "category": "workflow",
+      "checksum": "dd962e080d29a2a0",
+      "installedAt": "2026-06-21T09:50:51.447Z",
+      "source": "genskills"
+    },
+    "genskills--deploy": {
+      "version": "1.5.0",
+      "category": "workflow",
+      "checksum": "c4fccba284ef85ea",
+      "installedAt": "2026-06-21T09:50:51.449Z",
+      "source": "genskills"
+    },
+    "genskills--git-commit": {
+      "version": "1.5.0",
+      "category": "workflow",
+      "checksum": "7f92e617de917864",
+      "installedAt": "2026-06-21T09:50:51.450Z",
+      "source": "genskills"
+    },
+    "genskills--git-hooks": {
+      "version": "1.5.0",
+      "category": "workflow",
+      "checksum": "3f8c148c662350a0",
+      "installedAt": "2026-06-21T09:50:51.451Z",
+      "source": "genskills"
+    },
+    "genskills--monorepo": {
+      "version": "1.5.0",
+      "category": "workflow",
+      "checksum": "cafa9f2f16153bf8",
+      "installedAt": "2026-06-21T09:50:51.453Z",
+      "source": "genskills"
+    },
+    "genskills--pr-create": {
+      "version": "1.5.0",
+      "category": "workflow",
+      "checksum": "738968dec7a8d9c1",
+      "installedAt": "2026-06-21T09:50:51.454Z",
+      "source": "genskills"
+    },
+    "genskills--pr-review": {
+      "version": "1.5.0",
+      "category": "workflow",
+      "checksum": "2139a0553446fff5",
+      "installedAt": "2026-06-21T09:50:51.455Z",
+      "source": "genskills"
+    },
+    "genskills--release": {
+      "version": "1.5.0",
+      "category": "workflow",
+      "checksum": "dc27537362927193",
+      "installedAt": "2026-06-21T09:50:51.456Z",
+      "source": "genskills"
+    }
+  }
+}

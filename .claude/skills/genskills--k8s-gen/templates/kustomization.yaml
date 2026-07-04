@@ -1,0 +1,50 @@
+# Place in overlays/<env>/kustomization.yaml
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: <app-name>-prod
+
+# Common labels applied to every generated resource
+labels:
+  - includeSelectors: true
+    pairs:
+      app.kubernetes.io/name: <app-name>
+      app.kubernetes.io/managed-by: kustomize
+
+resources:
+  - ../../base          # base contains deployment, service, ingress, configmap, etc.
+
+# Pin the image tag per environment instead of editing the base manifest
+images:
+  - name: <registry>/<app-name>
+    newName: <registry>/<app-name>
+    newTag: v1.4.2
+
+replicas:
+  - name: <app-name>
+    count: 3
+
+# Generate ConfigMap/Secret with a content hash suffix so pods roll on change
+configMapGenerator:
+  - name: <app-name>-config
+    behavior: merge
+    literals:
+      - LOG_LEVEL=info
+      - ENVIRONMENT=production
+
+secretGenerator:
+  - name: <app-name>-secrets
+    behavior: merge
+    envs:
+      - secrets.env        # gitignored; or use external-secrets/sealed-secrets
+
+# Strategic-merge patches layered over the base
+patches:
+  - path: patch-resources.yaml
+    target:
+      kind: Deployment
+      name: <app-name>
+
+# Roll all pods when generated config changes
+generatorOptions:
+  disableNameSuffixHash: false

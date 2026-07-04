@@ -1,0 +1,4 @@
+api_test_api:
+  headers: {}
+  method: POST
+  url: https://petstore.swagger.io/v2/user/createWithList这个接口

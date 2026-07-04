@@ -1,0 +1,46 @@
+# ast-grep rule: structural search-and-rewrite with metavariable capture.
+#
+# Apply:
+#   ast-grep scan -r ast-grep-rule.yml          # rewrite in place
+#   ast-grep scan -r ast-grep-rule.yml --json    # dry-run: report matches as JSON
+#
+# This rule migrates `logger.log(...)` calls to `logger.info(...)` while
+# CAPTURING and preserving the original arguments, and CONSTRAINING the match
+# so it only fires on the `logger` object (not some unrelated `.log()`).
+
+id: logger-log-to-info
+language: typescript
+
+# The pattern. $$$ARGS captures zero-or-more arguments as a metavariable list.
+rule:
+  pattern: logger.log($$$ARGS)
+
+# Constraints narrow false positives. Here we ensure the callee object is the
+# identifier `logger` and not, say, `console` or a same-named local method.
+# (For simple cases the pattern itself is enough; constraints add precision.)
+constraints:
+  ARGS:
+    # Example constraint hook - keep matches that have at least one argument.
+    # Remove or adjust as needed for your transform.
+    not:
+      kind: empty
+
+# The rewrite. Metavariables from the pattern are reinserted verbatim, so
+# formatting and the original argument expressions are preserved exactly.
+fix: logger.info($$$ARGS)
+
+# Optional: limit which files this rule applies to.
+files:
+  - "src/**/*.ts"
+  - "src/**/*.tsx"
+ignores:
+  - "**/*.generated.ts"
+  - "node_modules/**"
+
+# A second, standalone rule example (rules can be combined in a ruleset file):
+# ---
+# id: rename-symbol
+# language: typescript
+# rule:
+#   pattern: UserService
+# fix: AuthService

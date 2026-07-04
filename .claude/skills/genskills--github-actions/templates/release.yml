@@ -1,0 +1,50 @@
+# Release workflow: triggered on semver tags. Builds, publishes artifacts,
+# creates a GitHub Release with generated notes, and (optionally) publishes
+# to npm using OIDC trusted publishing (no long-lived NPM_TOKEN needed on npm >=11.5).
+#
+# Security: contents:write only on the release job; id-token:write only where
+# OIDC is consumed. Everything else stays read.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions: {}
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write   # create the GitHub Release
+      id-token: write   # OIDC: npm trusted publishing / cloud auth
+    steps:
+      - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11 # v4.1.1
+        with:
+          fetch-depth: 0   # full history for changelog/notes generation
+
+      - uses: actions/setup-node@60edb5dd545a775178f52524783378180af0d1f8 # v4.0.2
+        with:
+          node-version: 20
+          cache: npm
+          registry-url: https://registry.npmjs.org
+
+      - run: npm ci
+      - run: npm run build --if-present
+      - run: npm test --if-present
+
+      - name: Create GitHub Release
+        run: gh release create "${GITHUB_REF_NAME}" --generate-notes
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # OIDC trusted publishing: no NPM_TOKEN secret required.
+      - name: Publish to npm
+        run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }} # only if not using OIDC trusted publisher

@@ -1,0 +1,32 @@
+# Ruff config (ruff.toml). Equivalent settings live under [tool.ruff] in pyproject.toml.
+# Ruff replaces flake8 + isort + (mostly) black. Lint: ruff check --fix  Format: ruff format
+target-version = "py311"
+line-length = 100
+extend-exclude = ["build", "dist", ".venv", "migrations"]
+
+[lint]
+# Rule families: E/W=pycodestyle, F=pyflakes, I=isort, UP=pyupgrade,
+# B=bugbear, SIM=simplify, C4=comprehensions. Add families to opt in.
+select = ["E", "W", "F", "I", "UP", "B", "SIM", "C4"]
+ignore = [
+  "E501", # line length handled by the formatter, not the linter
+]
+# Rules Ruff is allowed to rewrite automatically. Anything not listed is
+# reported but never auto-changed (the safe-vs-unsafe distinction).
+fixable = ["ALL"]
+unfixable = [
+  "F401", # don't auto-delete unused imports - they may be re-exports or have side effects
+]
+
+[lint.per-file-ignores]
+"__init__.py" = ["F401"]            # re-exports are expected here
+"tests/**" = ["B011", "S101"]       # asserts are fine in tests
+
+[lint.isort]
+known-first-party = ["myapp"]
+combine-as-imports = true
+
+[format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false

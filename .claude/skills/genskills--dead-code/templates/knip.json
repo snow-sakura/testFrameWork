@@ -1,0 +1,28 @@
+{
+  "$schema": "https://unpkg.com/knip@5/schema.json",
+  "entry": [
+    "src/index.ts",
+    "src/main.ts",
+    "src/main.tsx",
+    "app/**/{page,layout,loading,error,route,middleware}.{ts,tsx}",
+    "pages/**/*.{ts,tsx}"
+  ],
+  "project": ["src/**/*.{ts,tsx,js,jsx}"],
+  "ignore": [
+    "**/*.d.ts",
+    "**/*.stories.{ts,tsx}",
+    "**/*.test.{ts,tsx}",
+    "src/generated/**"
+  ],
+  "ignoreDependencies": [],
+  "ignoreExportsUsedInFile": true,
+  "ignoreBinaries": [],
+  "rules": {
+    "files": "error",
+    "exports": "error",
+    "types": "error",
+    "dependencies": "error",
+    "devDependencies": "warn",
+    "unlisted": "warn"
+  }
+}

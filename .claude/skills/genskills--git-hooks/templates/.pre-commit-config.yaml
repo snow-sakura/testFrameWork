@@ -1,0 +1,51 @@
+# .pre-commit-config.yaml — the pre-commit framework (Python-based, polyglot)
+# Install: pipx install pre-commit  (or pip install pre-commit)
+# Enable:  pre-commit install --install-hooks
+#          pre-commit install --hook-type commit-msg --hook-type pre-push
+# Run all files once: pre-commit run --all-files
+# Docs: https://pre-commit.com
+#
+# Each repo is pinned to a `rev` (tag/SHA) for reproducible, hermetic tooling.
+# Update pins with: pre-commit autoupdate
+repos:
+  # Generic hygiene hooks — fast, run on every commit.
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: ["--maxkb=1024"]
+      - id: check-yaml
+      - id: check-json
+
+  # Secret scanning — block credentials before they enter history.
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.18.4
+    hooks:
+      - id: gitleaks
+
+  # Python: lint + format with Ruff.
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.5.0
+    hooks:
+      - id: ruff
+        args: ["--fix"]
+      - id: ruff-format
+
+  # JS/TS: lint + format via local project binaries.
+  - repo: local
+    hooks:
+      - id: prettier
+        name: prettier
+        entry: npx prettier --write
+        language: system
+        files: \.(js|jsx|ts|tsx|json|md|ya?ml|css|scss)$
+
+  # commit-msg: conventional-commit validation (stage: commit-msg).
+  - repo: https://github.com/compilerla/conventional-pre-commit
+    rev: v3.4.0
+    hooks:
+      - id: conventional-pre-commit
+        stages: [commit-msg]

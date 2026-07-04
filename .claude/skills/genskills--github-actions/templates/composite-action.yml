@@ -1,0 +1,40 @@
+# Composite action: bundle a sequence of steps into one reusable action.
+# Place at the repo path  .github/actions/setup/action.yml  and reference with:
+#
+#   - uses: ./.github/actions/setup
+#     with:
+#       node-version: 20
+#       install: true
+#
+# Composite actions cannot set `permissions` themselves — they inherit the
+# calling job's token scope. Keep the caller least-privilege.
+name: Setup Node + Cache
+description: Checkout-agnostic Node setup with dependency install and caching.
+
+inputs:
+  node-version:
+    description: Node.js version
+    required: false
+    default: '20'
+  install:
+    description: Run `npm ci` after setup
+    required: false
+    default: 'true'
+
+outputs:
+  cache-hit:
+    description: Whether the dependency cache was restored
+    value: ${{ steps.setup.outputs.cache-hit }}
+
+runs:
+  using: composite
+  steps:
+    - id: setup
+      uses: actions/setup-node@60edb5dd545a775178f52524783378180af0d1f8 # v4.0.2
+      with:
+        node-version: ${{ inputs.node-version }}
+        cache: npm
+
+    - if: ${{ inputs.install == 'true' }}
+      shell: bash
+      run: npm ci

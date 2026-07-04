@@ -1,0 +1,22 @@
+# pnpm workspace definition.
+# Globs below are matched against the repo root to discover workspace packages.
+packages:
+  - "packages/*"
+  - "apps/*"
+  - "tools/*"
+  # Exclude build output or fixture dirs that contain a stray package.json:
+  - "!**/dist/**"
+  - "!**/__fixtures__/**"
+
+# Catalog: centralize external dependency versions in one place.
+# Packages reference these with "react": "catalog:" to stay in lockstep,
+# eliminating version skew across the monorepo.
+catalog:
+  react: ^18.3.1
+  react-dom: ^18.3.1
+  typescript: ^5.5.4
+  vitest: ^2.0.5
+
+# Optional: enforce or relax peer-dependency behavior repo-wide.
+# auto-install-peers: true
+# strict-peer-dependencies: false

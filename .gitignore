@@ -1,0 +1,73 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
+.pytest_cache/
+*.pyc
+.coverage
+htmlcov/
+
+# 项目运行时
+Log/
+Reports/
+Driver/
+chroma_data/
+Data/Temp/
+Data/DataDriver/*/
+
+# 测试报告
+*.html
+*.xml
+allure-report/
+allure-results/
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+
+# 配置和密钥
+.env
+*.local
+Config/配置文件_local.ini
+Config/配置文件.ini
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+.docker/
+
+# 日志
+*.log
+
+# 临时文件
+*.tmp
+*.bak
+
+# 文档生成
+docs/_build/
+docs/.tox/
+
+# 数据库
+*.db
+*.sqlite
+
+# 编辑器备份
+*~
+.#*
+
+# CI/CD
+.circleci/
+.github/workflows/
